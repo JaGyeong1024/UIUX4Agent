@@ -1,4 +1,4 @@
-# uiux4agent
+# UIUX4Agent
 
 UI/UX for agents: a skill for AI coding agents that makes a web service usable by the AI agents that visit it, and safe against their mistakes and misuse.
 
