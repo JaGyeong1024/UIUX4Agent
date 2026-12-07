@@ -117,7 +117,7 @@ uiux4agent/
 
 ## Related
 
-[product-ui-workflow](https://github.com/JaGyeong1024/product-ui-workflow) is for the people who look at the screen: it plans, designs, builds and checks dashboards, admin consoles and internal tools. uiux4agent is for the agents that visit the service. Each works without the other.
+[product-ui-workflow](https://github.com/JaGyeong1024/Product-UI-Workflow) is for the people who look at the screen: it plans, designs, builds and checks dashboards, admin consoles and internal tools. uiux4agent is for the agents that visit the service. Each works without the other.
 
 ## License
 
