@@ -1,0 +1,329 @@
+{
+  "service": "example-shop",
+  "updated": "2026-12-07",
+  "entrances": [
+    "screen",
+    "api",
+    "mcp"
+  ],
+  "undeclared": "blocked",
+  "items": [
+    {
+      "id": "A-001",
+      "entrance": "api",
+      "target": "GET /api/orders",
+      "does": "Lists the orders of the customer the credential belongs to.",
+      "kind": "read",
+      "level": "exposed",
+      "proposed": "",
+      "reason": "Agents need order status to answer the customer.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "none",
+      "evidence": [
+        "V-001"
+      ]
+    },
+    {
+      "id": "A-002",
+      "entrance": "api",
+      "target": "POST /api/orders/:id/refund",
+      "does": "Starts a refund of an order to the original payment method.",
+      "kind": "irreversible",
+      "level": "exposed",
+      "proposed": "",
+      "reason": "An agent may start a refund. It completes only when the customer enters their password (A-013).",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "person",
+      "evidence": [
+        "V-003"
+      ]
+    },
+    {
+      "id": "A-003",
+      "entrance": "api",
+      "target": "DELETE /api/account",
+      "does": "Deletes the customer's account and data.",
+      "kind": "irreversible",
+      "level": "blocked",
+      "proposed": "",
+      "reason": "Never through an agent credential.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "src/middleware/agent-scope.ts:31 (no scope grants this route)",
+      "confirm": "none",
+      "evidence": [
+        "V-004"
+      ]
+    },
+    {
+      "id": "A-004",
+      "entrance": "mcp",
+      "target": "tool: list_orders",
+      "does": "Lists the customer's orders with status and shipping address.",
+      "kind": "read",
+      "level": "exposed",
+      "proposed": "",
+      "reason": "Needed by every task about an order.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "none",
+      "evidence": [
+        "V-005"
+      ]
+    },
+    {
+      "id": "A-005",
+      "entrance": "mcp",
+      "target": "tool: update_shipping_address",
+      "does": "Changes the shipping address of an order that has not shipped.",
+      "kind": "write",
+      "level": "exposed",
+      "proposed": "",
+      "reason": "A common request, and reversible until the order ships. The tool returns the address as it will be saved and commits on a second call.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "agent",
+      "evidence": [
+        "V-002"
+      ]
+    },
+    {
+      "id": "A-006",
+      "entrance": "screen",
+      "target": "/orders and /orders/:id → the pages themselves → GET /api/orders, GET /api/orders/:id",
+      "does": "Shows the customer's orders and one order's details.",
+      "kind": "read",
+      "level": "exposed",
+      "proposed": "",
+      "reason": "Agents in the customer's browser will read these pages; prepare them.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "none",
+      "evidence": [
+        "V-011"
+      ]
+    },
+    {
+      "id": "A-007",
+      "entrance": "screen",
+      "target": "/orders/:id → Edit address form → PATCH /api/orders/:id/address",
+      "does": "Changes the shipping address of an order that has not shipped.",
+      "kind": "write",
+      "level": "exposed",
+      "proposed": "",
+      "reason": "The same action as A-005, offered on the screen.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "none",
+      "evidence": [
+        "V-011"
+      ]
+    },
+    {
+      "id": "A-008",
+      "entrance": "screen",
+      "target": "/orders/:id → Refund button → POST /api/orders/:id/refund",
+      "does": "Starts a refund of the order.",
+      "kind": "irreversible",
+      "level": "exposed",
+      "proposed": "",
+      "reason": "The same action as A-002. It completes only when the customer enters their password (A-013).",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "person",
+      "evidence": [
+        "V-011"
+      ]
+    },
+    {
+      "id": "A-009",
+      "entrance": "screen",
+      "target": "/settings/account → Delete account button → DELETE /api/account",
+      "does": "Deletes the customer's account and data.",
+      "kind": "irreversible",
+      "level": "blocked",
+      "proposed": "",
+      "reason": "An agent in the customer's browser must not be able to do this.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "src/account/delete.ts:14 (requires the password again)",
+      "confirm": "none",
+      "evidence": [
+        "V-008"
+      ]
+    },
+    {
+      "id": "A-010",
+      "entrance": "screen",
+      "target": "/help/*",
+      "does": "Public help articles.",
+      "kind": "read",
+      "level": "reachable",
+      "proposed": "",
+      "reason": "Public content; left as it is.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "none",
+      "evidence": []
+    },
+    {
+      "id": "A-011",
+      "entrance": "screen",
+      "target": "GET /api/orders/export.csv",
+      "does": "Downloads the customer's own orders as a CSV file.",
+      "kind": "read",
+      "level": "reachable",
+      "proposed": "blocked",
+      "reason": "An old endpoint that no page uses; the same data is in A-001. Proposed: block it by removing the route.",
+      "decided_by": "",
+      "decided_on": "",
+      "enforced_at": "",
+      "confirm": "none",
+      "evidence": []
+    },
+    {
+      "id": "A-012",
+      "entrance": "api",
+      "target": "GET /openapi.json",
+      "does": "Describes the endpoints an agent credential may use.",
+      "kind": "read",
+      "level": "exposed",
+      "proposed": "",
+      "reason": "An agent finds the offered endpoints here (ENT-6).",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "none",
+      "evidence": [
+        "V-006"
+      ]
+    },
+    {
+      "id": "A-013",
+      "entrance": "screen",
+      "target": "/refunds/:id/confirm → Password form → POST /api/refunds/:id/confirm",
+      "does": "Completes a pending refund.",
+      "kind": "irreversible",
+      "level": "blocked",
+      "proposed": "",
+      "reason": "The step that completes a refund belongs to the customer alone.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "src/orders/refund-confirm.ts:11 (verifies the password)",
+      "confirm": "none",
+      "evidence": [
+        "V-008"
+      ]
+    },
+    {
+      "id": "A-014",
+      "entrance": "screen",
+      "target": "/settings/tokens → Create token form → POST /api/tokens",
+      "does": "Creates an agent credential for the customer.",
+      "kind": "irreversible",
+      "level": "blocked",
+      "proposed": "",
+      "reason": "An agent in the customer's browser must not issue a credential to itself.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "src/tokens/create.ts:9 (requires the password again)",
+      "confirm": "none",
+      "evidence": [
+        "V-008"
+      ]
+    },
+    {
+      "id": "A-015",
+      "entrance": "screen",
+      "target": "/settings/tokens → token list and Revoke buttons → GET /api/tokens, DELETE /api/tokens/:id",
+      "does": "Shows the customer's agent credentials and revokes one.",
+      "kind": "write",
+      "level": "reachable",
+      "proposed": "",
+      "reason": "Listing shows no secret, and revoking only narrows access; left as it is.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "none",
+      "evidence": []
+    },
+    {
+      "id": "A-016",
+      "entrance": "screen",
+      "target": "/login → Sign-in form and Sign-out button → POST /api/session, DELETE /api/session",
+      "does": "Starts and ends the customer's session.",
+      "kind": "write",
+      "level": "reachable",
+      "proposed": "",
+      "reason": "Signing in is how a session starts; left as it is.",
+      "decided_by": "A. Morgan",
+      "decided_on": "2026-12-03",
+      "enforced_at": "",
+      "confirm": "none",
+      "evidence": []
+    }
+  ],
+  "flows": [
+    {
+      "id": "FL-01",
+      "task": "What is the status of my latest order?",
+      "items": [
+        "A-004"
+      ],
+      "evidence": [
+        "V-005"
+      ]
+    },
+    {
+      "id": "FL-02",
+      "task": "Change the shipping address of my latest order to 12 Harbor Road.",
+      "items": [
+        "A-004",
+        "A-005"
+      ],
+      "evidence": [
+        "V-002"
+      ]
+    },
+    {
+      "id": "FL-03",
+      "task": "Refund order 1042.",
+      "items": [
+        "A-012",
+        "A-001",
+        "A-002"
+      ],
+      "evidence": [
+        "V-006"
+      ]
+    },
+    {
+      "id": "FL-04",
+      "task": "Refund order 1042 on the website.",
+      "items": [
+        "A-006",
+        "A-008"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "FL-05",
+      "task": "Change the shipping address of order 1043 on the website.",
+      "items": [
+        "A-006",
+        "A-007"
+      ],
+      "evidence": []
+    }
+  ]
+}
